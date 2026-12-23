@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: enterprise-erp-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # Base64-encoded 256-bit+ secret (override via JWT_SECRET env var in production)
+    secret: ${JWT_SECRET:TWVydGlzRVJQU2VjcmV0S2V5Rm9ySldUVG9rZW5TaWduaW5nMjAyNkVudGVycHJpc2VTZWN1cml0eQ==}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:4200,http://localhost:80,http://localhost}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+  api-docs:
+    path: /v3/api-docs

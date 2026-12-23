@@ -1,0 +1,22 @@
+# Compiled outputs
+backend/target/
+frontend/dist/
+frontend/.angular/
+frontend/node_modules/
+
+# Logs and local data
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Environment & secrets
+.env
+*.pem
+*.key
+
+# IDEs & OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
